@@ -30,12 +30,18 @@ headers = {
 @st.cache_data(ttl=30)
 def fetch_items(endpoint: str, limit: int = 50):
   url = f"{BASE_URL}{endpoint}"
-  response = requests.get(url, params={"limit": limit}, timeout=30)
+
+  response = requests.get(
+    url,
+    headers=headers,
+    params={"limit": limit},
+    timeout=30
+  )
+
   response.raise_for_status()
   data = response.json()
-  # Your API wraps lists inside an "items" key
-  return data.get("items", data)
 
+  return data.get("items", data)
 
 # --- Sidebar: Health Check & Controls ---
 with st.sidebar:
@@ -49,7 +55,6 @@ with st.sidebar:
       st.error(f"Offline or Waking Up: {e}")
 
   if st.button("Refresh Data"):
-    st.cache_data.clear()
     st.rerun()
 
 # --- Main Tabs for Each Resource ---
