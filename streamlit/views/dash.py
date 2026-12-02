@@ -4,7 +4,7 @@ BASE_URL = os.environ["API_BASE_URL"]
 import pandas as pd
 import requests
 import streamlit as st
-from streamlit.auth_session import require_login, render_logout
+from auth_session import require_login, render_logout
 
 
 st.set_page_config(

@@ -6,7 +6,7 @@ import requests
 from streamlit_folium import st_folium
 import streamlit as st
 
-from streamlit.auth_session import require_login, render_logout
+from auth import render_auth, render_logout
 
 
 st.set_page_config(

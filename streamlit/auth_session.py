@@ -78,7 +78,7 @@ def require_login() -> dict:
         # A flag left behind by older code must not grant access.
         if st.session_state.get("authenticated") or st.session_state.get("user"):
             clear_session()
-        from streamlit.auth import render_auth
+        from auth import render_auth
         render_auth()
         st.stop()
 
@@ -87,7 +87,7 @@ def require_login() -> dict:
     except InvalidSession as exc:
         clear_session()
         st.warning(str(exc))
-        from streamlit.auth import render_auth
+        from auth import render_auth
         render_auth()
         st.stop()
     except AuthServiceUnavailable as exc:
