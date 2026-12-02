@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, Request, Response, Depends, HTTPException
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
@@ -15,7 +16,7 @@ from handler.location_pings import LocationPingHandler
 from handler.parking_areas import ParkingAreaHandler
 from handler.vehicle_assignments import VehicleAssignmentHandler
 from handler.drivers import DriverHandler
-
+from handler.auth import AuthHandler
 
 
 app = FastAPI(
@@ -45,6 +46,36 @@ async def handle_request_validation_error(request: Request, exc: RequestValidati
 @app.get("/health")
 async def health():
     return {"status": "ok", "phase": 2}
+
+
+
+# ---- Authentication --------------------------------------------------------
+
+auth_bearer = HTTPBearer(auto_error=False)
+
+
+@app.post("/api/v1/auth/signup", status_code=201)
+def signup(body: dict[str, Any]):
+    return AuthHandler().signup(body)
+
+
+@app.post("/api/v1/auth/login")
+def login(body: dict[str, Any]):
+    return AuthHandler().login(body)
+
+
+@app.get("/api/v1/auth/me")
+def get_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(auth_bearer),
+):
+    if credentials is None:
+        raise HTTPException(
+            status_code=401,
+            detail="Authentication required",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return AuthHandler().get_current_user(credentials.credentials)
+
 
 
 # ---- Vehicles ---------------------------------------------------------------
