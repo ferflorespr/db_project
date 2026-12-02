@@ -6,8 +6,7 @@ import requests
 from streamlit_folium import st_folium
 import streamlit as st
 
-from auth import render_auth, render_logout
-
+from auth_session import require_login, render_logout
 
 st.set_page_config(
     page_title="Map Selector",
