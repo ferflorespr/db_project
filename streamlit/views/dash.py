@@ -1,19 +1,29 @@
 from streamlit.config import BASE_URL
-import requests
-import streamlit as st
 import pandas as pd
-import folium
 import requests
 import streamlit as st
-from streamlit_folium import st_folium
-
-headers = {"Authorization": f"Bearer {st.session_state.get('token')}"}
-response = requests.get(BASE_URL, headers=headers)
-
-st.set_page_config(page_title="Car Tracking Dashboard", layout="wide")
+from streamlit.auth_session import require_login, render_logout
 
 
+st.set_page_config(
+    page_title="Car Tracking Dashboard",
+    layout="wide",
+)
+
+# Stop here unless the API verifies the user's token.
+user = require_login()
+render_logout()
+
+# Protected content starts here.
 st.title("Car Tracking Dashboard")
+st.caption(f"Signed in as {user['email']}")
+
+# Use these headers with your feature-specific API requests.
+headers = {
+    "Authorization": f"Bearer {st.session_state['token']}"
+}
+
+# Add your maps, tables, and charts below.
 # Helper function to fetch data from your API
 @st.cache_data(ttl=30)
 def fetch_items(endpoint: str, limit: int = 50):

@@ -15,7 +15,7 @@ def logout():
 
 
 # Define pages
-auth_page = st.Page("views/auth.py", title="Account Access", icon=":material/lock:")
+auth_page = st.Page("auth.py", title="Account Access", icon=":material/lock:")
 segments_page = st.Page("views/dash.py", title="Car Tracking Dashboard", icon=":material/table_rows:", default=True)
 map_page = st.Page("views/map.py", title="Map Selector", icon=":material/map:")
 

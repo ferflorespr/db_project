@@ -1,17 +1,28 @@
 from config import BASE_URL
-import requests
-import streamlit as st
-import pandas as pd
 import folium
 import requests
-import streamlit as st
 from streamlit_folium import st_folium
+import streamlit as st
 
-headers = {"Authorization": f"Bearer {st.session_state.get('token')}"}
-response = requests.get(BASE_URL, headers=headers)
+from streamlit.auth_session import require_login, render_logout
 
-st.set_page_config(page_title="Map Selector", layout="wide")
+
+st.set_page_config(
+    page_title="Map Selector",
+    layout="wide",
+)
+
+# Verify authentication before loading or displaying map data.
+user = require_login()
+render_logout()
+
 st.header("OpenStreetMap Vertical Slice")
+
+headers = {
+    "Authorization": f"Bearer {st.session_state['token']}"
+}
+
+# Your existing map code goes below.
 
 # 1. Initialize OpenStreetMap centered near PR-355 / PR-397
 m = folium.Map(location=[18.1150, -66.9600], zoom_start=13, tiles="OpenStreetMap")
