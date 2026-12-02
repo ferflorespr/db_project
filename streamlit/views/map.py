@@ -7,8 +7,6 @@ import streamlit as st
 
 from streamlit_folium import st_folium
 from auth_session import require_login, render_logout
-from components.road_map import render_roads
-from components.map_filters import validate_bbox
 
 
 BASE_URL = os.environ["API_BASE_URL"].rstrip("/")
@@ -108,13 +106,36 @@ def fetch_parking_areas(bbox=None):
 
 
 # ==========================================
-# PARKING AREA INTERFACE
+# BOUNDING BOX VALIDATION
 # ==========================================
 
-mode = st.radio("Map view", ["Parking areas", "Road segments"], horizontal=True)
-if mode == "Road segments":
-    render_roads(BASE_URL, headers)
-    st.stop()
+def validate_bbox(value):
+
+    if not value.strip():
+        return None
+
+    coordinates = [
+        float(x.strip())
+        for x in value.split(",")
+    ]
+
+    if len(coordinates) != 4:
+        raise ValueError("Enter exactly four coordinates.")
+
+    min_lon, min_lat, max_lon, max_lat = coordinates
+
+    if not (
+        -180 <= min_lon < max_lon <= 180
+        and -90 <= min_lat < max_lat <= 90
+    ):
+        raise ValueError("Invalid coordinate ranges.")
+
+    return ",".join(map(str, coordinates))
+
+
+# ==========================================
+# PARKING AREA INTERFACE
+# ==========================================
 
 st.header("Parking Areas")
 

@@ -1,12 +1,10 @@
-"""Shared session guard. Verify the current user's token with the backend."""
+"""Shared session guard. Keep beside the frontend's config.py and auth.py."""
 from __future__ import annotations
-
-import os
 
 import requests
 import streamlit as st
 
-BASE_URL = os.environ["API_BASE_URL"].rstrip("/")
+from config import BASE_URL
 
 REQUEST_TIMEOUT = (5, 30)
 
