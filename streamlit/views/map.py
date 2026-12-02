@@ -1,11 +1,13 @@
-from config import BASE_URL
+import os
+
+BASE_URL = os.environ["API_BASE_URL"]
 import folium
 import requests
 from streamlit_folium import st_folium
 import streamlit as st
 
-from streamlit.auth_session import require_login, render_logout
-
+from auth_session import require_login, render_logout
+from components.road_map import render_roads
 
 st.set_page_config(
     page_title="Map Selector",
@@ -16,13 +18,17 @@ st.set_page_config(
 user = require_login()
 render_logout()
 
-st.header("OpenStreetMap Vertical Slice")
+st.header("Map Selector")
 
 headers = {
     "Authorization": f"Bearer {st.session_state['token']}"
 }
 
-# Your existing map code goes below.
+mode = st.radio("Map view", ["Road segments", "Coordinate lookup"], horizontal=True)
+if mode == "Road segments":
+    render_roads(BASE_URL, headers)
+    st.stop()
+
 
 # 1. Initialize OpenStreetMap centered near PR-355 / PR-397
 m = folium.Map(location=[18.1150, -66.9600], zoom_start=13, tiles="OpenStreetMap")
