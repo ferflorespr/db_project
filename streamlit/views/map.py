@@ -1,4 +1,6 @@
-from config import BASE_URL
+import os
+
+BASE_URL = os.environ["API_BASE_URL"]
 import folium
 import requests
 from streamlit_folium import st_folium

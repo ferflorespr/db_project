@@ -1,4 +1,6 @@
-from streamlit.config import BASE_URL
+import os
+
+BASE_URL = os.environ["API_BASE_URL"]
 import pandas as pd
 import requests
 import streamlit as st
