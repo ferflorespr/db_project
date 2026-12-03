@@ -97,6 +97,29 @@ class LocationPingHandler:
         finally:
             dao.close()
 
+    def get_daily_ping_counts(self) -> dict[str, Any]:
+        dao = LocationPingDao()
+        try:
+            daily_counts, total_count, missing_timestamp_count = (
+                dao.get_daily_ping_counts()
+            )
+            items = [
+                {
+                    "date": row["ping_date"].isoformat(),
+                    "ping_count": row["ping_count"],
+                }
+                for row in daily_counts
+            ]
+            return {
+                "timezone": "UTC",
+                "items": items,
+                "timestamped_ping_count": sum(item["ping_count"] for item in items),
+                "missing_timestamp_count": missing_timestamp_count,
+                "total_ping_count": total_count,
+            }
+        finally:
+            dao.close()
+
     def get_location_ping_by_id(self, ping_id: int):
         if ping_id <= 0:
             raise HTTPException(status_code=400, detail="ping_id must be a positive integer")

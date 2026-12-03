@@ -103,6 +103,37 @@ class LocationPingDao:
         finally:
             self.pool.putconn(conn)
 
+    def get_daily_ping_counts(self) -> tuple[list[dict[str, Any]], int, int]:
+        conn = self.pool.getconn()
+        try:
+            with conn:
+                with conn.cursor(cursor_factory=DictCursor) as cursor:
+                    cursor.execute(
+                        """
+                        SELECT ts::date AS ping_date, COUNT(*) AS ping_count
+                        FROM location_ping
+                        WHERE ts IS NOT NULL
+                        GROUP BY ts::date
+                        ORDER BY ping_date
+                        """
+                    )
+                    daily_counts = [dict(row) for row in cursor.fetchall()]
+                    cursor.execute(
+                        """
+                        SELECT COUNT(*) AS total_count,
+                               COUNT(*) FILTER (WHERE ts IS NULL) AS missing_timestamp_count
+                        FROM location_ping
+                        """
+                    )
+                    totals = cursor.fetchone()
+                    return (
+                        daily_counts,
+                        totals["total_count"],
+                        totals["missing_timestamp_count"],
+                    )
+        finally:
+            self.pool.putconn(conn)
+
     def get_location_ping_by_id(self, ping_id: int) -> Optional[LocationPing]:
         conn = self.pool.getconn()
         try:
