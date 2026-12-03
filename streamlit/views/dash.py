@@ -6,6 +6,8 @@ import requests
 import streamlit as st
 from auth_session import require_login, render_logout
 from components.road_map import render_roads
+from components.latest_ping_map import render_latest_pings
+from components.breadcrumb_map import render_breadcrumb
 
 BASE_URL = os.environ["API_BASE_URL"]
 
@@ -22,12 +24,10 @@ render_logout()
 # Protected content starts here.
 st.title("Car Tracking Dashboard")
 st.caption(f"Signed in as {user['email']}")
-
 # Use these headers with your feature-specific API requests.
 headers = {
     "Authorization": f"Bearer {st.session_state['token']}"
 }
-
 # Add your maps, tables, and charts below.
 # Helper function to fetch data from your API
 @st.cache_data(ttl=30)
@@ -45,7 +45,6 @@ def fetch_items(endpoint: str, limit: int = 50):
   data = response.json()
 
   return data.get("items", data)
-
 # --- Sidebar: Health Check & Controls ---
 with st.sidebar:
   st.header("API Status")
@@ -59,9 +58,9 @@ with st.sidebar:
 
   if st.button("Refresh Data"):
     st.rerun()
-
 # --- Main Tabs for Each Resource ---
-tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings, tab_daily_counts = (
+
+tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings, tab_latest_pings, tab_breadcrumb, tab_daily_counts = (
     st.tabs([
         "Vehicles",
         "Drivers",
@@ -70,9 +69,10 @@ tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings, tab_dai
         "Road Segments",
         "Location Pings",
         "Daily Ping Counts",
+        "Latest Vehicle Pings",
+        "Vehicle Breadcrumb",
     ])
 )
-
 # 1. Vehicles
 with tab_vehicles:
   st.subheader("Vehicles")
@@ -84,8 +84,6 @@ with tab_vehicles:
       st.info("No vehicles found in the database.")
   except Exception as e:
     st.error(f"Failed to load vehicles: {e}")
-
-
 # 2. Drivers
 with tab_drivers:
   st.subheader("Drivers")
@@ -97,7 +95,6 @@ with tab_drivers:
       st.info("No drivers found.")
   except Exception as e:
     st.error(f"Failed to load drivers: {e}")
-
 # 3. Trips
 with tab_trips:
   st.subheader("Trips")
@@ -117,7 +114,6 @@ with tab_trips:
       st.info("No trips found.")
   except Exception as e:
     st.error(f"Failed to load trips: {e}")
-
 # 4. Parking Areas
 with tab_parking:
   st.subheader("Parking Areas")
@@ -133,7 +129,6 @@ with tab_parking:
 # 5. Road Segments
 with tab_roads:
   render_roads(BASE_URL, headers)
-
 # 6. Location Pings
 with tab_pings:
   st.subheader("Recent Location Pings")
@@ -229,3 +224,10 @@ with tab_daily_counts:
     st.error(f"Failed to load daily ping counts from the API: {e}")
   except (TypeError, ValueError, KeyError) as e:
     st.error(f"The daily ping-count response could not be displayed: {e}")
+# 7. Latest Vehicle Pings
+with tab_latest_pings:
+  render_latest_pings(BASE_URL, headers)
+
+# 8. Vehicle Breadcrumb
+with tab_breadcrumb:
+  render_breadcrumb(BASE_URL, headers)
