@@ -77,10 +77,20 @@ def _signup(email: str, password: str) -> None:
         st.error("Enter a valid email and a password between 15 and 128 characters.")
     elif response.status_code == 429:
         st.error("Too many attempts. Please try again later.")
-    else:
-        st.error(
-            f"Registration failed. HTTP status: {response.status_code}"
-        )
+    elif response.status_code == 503:
+        try:
+            detail = response.json().get("detail")
+        except (ValueError, AttributeError):
+            detail = None
+
+        if detail == "Authentication is not configured":
+            st.error(
+                "Authentication is not configured on the server."
+            )
+        else:
+            st.error(
+                "Server temporarily unavailable. Please try again."
+            )
 
 
 def render_auth() -> None:
