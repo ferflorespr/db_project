@@ -60,7 +60,7 @@ with st.sidebar:
     st.rerun()
 # --- Main Tabs for Each Resource ---
 
-tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings, tab_latest_pings, tab_breadcrumb, tab_daily_counts = (
+tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings, tab_daily_counts, tab_latest_pings, tab_breadcrumb = (
     st.tabs([
         "Vehicles",
         "Drivers",
