@@ -245,6 +245,14 @@ async def get_location_pings(
     )
 
 
+@app.get(
+    "/api/v1/location-pings/daily-counts",
+    summary="Get location ping counts grouped by UTC calendar day",
+)
+async def get_daily_location_ping_counts():
+    return LocationPingHandler().get_daily_ping_counts()
+
+
 @app.get("/api/v1/location-pings/{ping_id}")
 async def get_location_ping(ping_id: int):
     return LocationPingHandler().get_location_ping_by_id(ping_id)
