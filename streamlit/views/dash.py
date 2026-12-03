@@ -5,6 +5,7 @@ import streamlit as st
 from auth_session import require_login, render_logout
 from components.road_map import render_roads
 from components.latest_ping_map import render_latest_pings
+from components.breadcrumb_map import render_breadcrumb
 
 BASE_URL = os.environ["API_BASE_URL"]
 
@@ -56,7 +57,7 @@ with st.sidebar:
   if st.button("Refresh Data"):
     st.rerun()
 # --- Main Tabs for Each Resource ---
-tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings, tab_latest_pings = (
+tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings, tab_latest_pings, tab_breadcrumb = (
     st.tabs([
         "Vehicles",
         "Drivers",
@@ -65,6 +66,7 @@ tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings, tab_lat
         "Road Segments",
         "Location Pings",
         "Latest Vehicle Pings",
+        "Vehicle Breadcrumb",
     ])
 )
 # 1. Vehicles
@@ -138,3 +140,7 @@ with tab_pings:
 # 7. Latest Vehicle Pings
 with tab_latest_pings:
   render_latest_pings(BASE_URL, headers)
+
+# 8. Vehicle Breadcrumb
+with tab_breadcrumb:
+  render_breadcrumb(BASE_URL, headers)
