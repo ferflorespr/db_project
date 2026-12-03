@@ -6,7 +6,7 @@ import streamlit as st
 import os
 
 BASE_URL = os.environ["API_BASE_URL"].rstrip("/")
-
+REQUEST_TIMEOUT = 30
 class InvalidSession(Exception):
     pass
 
