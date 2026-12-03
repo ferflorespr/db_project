@@ -1,10 +1,11 @@
 import os
-
-BASE_URL = os.environ["API_BASE_URL"]
 import pandas as pd
 import requests
 import streamlit as st
 from auth_session import require_login, render_logout
+from components.road_map import render_roads
+
+BASE_URL = os.environ["API_BASE_URL"]
 
 
 st.set_page_config(
@@ -128,15 +129,7 @@ with tab_parking:
 
 # 5. Road Segments
 with tab_roads:
-  st.subheader("Road Segments")
-  try:
-    roads = fetch_items("/api/v1/road-segments", limit=100)
-    if roads:
-      st.dataframe(pd.DataFrame(roads), use_container_width=True, hide_index=True)
-    else:
-      st.info("No road segments found.")
-  except Exception as e:
-    st.error(f"Failed to load road segments: {e}")
+  render_roads(BASE_URL, headers)
 
 # 6. Location Pings
 with tab_pings:
