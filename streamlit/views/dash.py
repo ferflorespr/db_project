@@ -5,6 +5,7 @@ import pandas as pd
 import requests
 import streamlit as st
 from auth_session import require_login, render_logout
+from breadcrumb_panel import render_breadcrumbs
 
 
 st.set_page_config(
@@ -58,7 +59,7 @@ with st.sidebar:
     st.rerun()
 
 # --- Main Tabs for Each Resource ---
-tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings = (
+tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings, tab_breadcrumbs = (
     st.tabs([
         "Vehicles",
         "Drivers",
@@ -66,6 +67,7 @@ tab_vehicles, tab_drivers, tab_trips, tab_parking, tab_roads, tab_pings = (
         "Parking Areas",
         "Road Segments",
         "Location Pings",
+        "Breadcrumb Trails",
     ])
 )
 
@@ -149,3 +151,6 @@ with tab_pings:
       st.info("No location pings found.")
   except Exception as e:
     st.error(f"Failed to load location pings: {e}")
+
+with tab_breadcrumbs:
+  render_breadcrumbs()

@@ -280,10 +280,10 @@ class VehicleDao:
                     where = ["vehicle_id = %s"]
                     params: list[Any] = [vehicle_id]
                     if from_ts:
-                        where.append("start_ts >= %s")
+                        where.append("end_ts >= %s")
                         params.append(from_ts)
                     if to_ts:
-                        where.append("end_ts <= %s")
+                        where.append("start_ts <= %s")
                         params.append(to_ts)
                     where_sql = " AND ".join(where)
                     cursor.execute(
