@@ -3,11 +3,9 @@ from __future__ import annotations
 
 import requests
 import streamlit as st
+import os
 
-from config import BASE_URL
-
-REQUEST_TIMEOUT = (5, 30)
-
+BASE_URL = os.environ["API_BASE_URL"].rstrip("/")
 
 class InvalidSession(Exception):
     pass
